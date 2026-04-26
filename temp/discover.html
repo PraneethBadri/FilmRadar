@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FilmRadar | Discovery Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#004c6b",
+                        "on-tertiary": "#00344b",
+                        "on-secondary": "#68000e",
+                        "error": "#ffb4ab",
+                        "surface-container": "#201f1f",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed": "#410005",
+                        "on-secondary-fixed-variant": "#8b181f",
+                        "background": "#131313",
+                        "inverse-primary": "#bf0022",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface-variant": "#e7bcba",
+                        "primary-fixed": "#ffdad7",
+                        "outline": "#ae8885",
+                        "secondary-fixed-dim": "#ffb3af",
+                        "tertiary": "#80cfff",
+                        "surface": "#131313",
+                        "surface-tint": "#ffb3af",
+                        "on-primary": "#68000e",
+                        "primary-container": "#d90429",
+                        "surface-bright": "#3a3939",
+                        "surface-variant": "#353534",
+                        "secondary-container": "#8e1a21",
+                        "secondary": "#ffb3af",
+                        "tertiary-container": "#0074a0",
+                        "on-background": "#e5e2e1",
+                        "primary": "#ffb3af",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#80cfff",
+                        "on-tertiary-fixed": "#001e2d",
+                        "primary-fixed-dim": "#ffb3af",
+                        "tertiary-fixed": "#c5e7ff",
+                        "on-primary-fixed-variant": "#930018",
+                        "on-secondary-container": "#ff9e9a",
+                        "on-surface": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "secondary-fixed": "#ffdad7",
+                        "on-primary-fixed": "#410005",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-error": "#690005",
+                        "surface-container-highest": "#353534",
+                        "outline-variant": "#5d3f3d",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#e0f1ff",
+                        "on-primary-container": "#ffeae8",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(20, 19, 19, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .cinema-gradient {
+            background: linear-gradient(135deg, #ffb3af 0%, #d90429 100%);
+        }
+        .scrim-bottom {
+            background: linear-gradient(to top, #0e0e0e 0%, transparent 100%);
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 glass-nav flex justify-between items-center px-8 py-4 w-full">
+<div class="text-2xl font-bold tracking-tighter text-red-600 uppercase font-headline">FilmRadar</div>
+<div class="hidden md:flex items-center space-x-8 font-headline tracking-tight">
+<a class="text-neutral-400 font-medium hover:text-neutral-100 transition-colors" href="#">Movies</a>
+<a class="text-neutral-400 font-medium hover:text-neutral-100 transition-colors" href="#">TV Shows</a>
+<a class="text-neutral-400 font-medium hover:text-neutral-100 transition-colors" href="#">My List</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-neutral-400 hover:text-neutral-100 transition-all duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-outline-variant/20 hover:border-primary transition-all duration-300 cursor-pointer">
+<img alt="User profile avatar" data-alt="Close up portrait of a professional man with neutral expression in soft studio lighting against dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVU0f0SvjOK0DXLAcwcB4yn3Z-S0wtuVrOIAMJhWx8eGkw9BG2uNckqDbawJ5XmAcDS66lVw1MJ7gy7SXtPIHfxI1cGjKho2DXcbCT0yM05coQk2c9RqYzyOzvJei6wcGnrFLoX9BrgKqPF3q48CkIqU4zOu_5__KuNSH3JfwhHviWzPEpQQvocc3rqCB7OxZj4ChkGYAFGURYFl9oa6QMPNvYi8e-oE9sLxOlWp3pbAVNNwP8b6TFNH0nfit5aczvHOxyXFYQJAiC"/>
+</div>
+</div>
+</nav>
+<!-- Side Navigation Bar (Web Only) -->
+<aside class="hidden lg:flex flex-col h-full py-8 h-screen w-64 fixed left-0 top-0 bg-neutral-950 z-40">
+<div class="px-8 mb-12">
+<div class="text-xl font-black text-red-600 font-headline uppercase mb-1">FilmRadar</div>
+<div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 font-label">The Projectionist</div>
+</div>
+<nav class="flex-1 space-y-2 px-4">
+<a class="flex items-center space-x-4 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-medium">Home</span>
+</a>
+<a class="flex items-center space-x-4 px-4 py-3 bg-red-600/10 text-red-500 border-r-4 border-red-600 transition-all group translate-x-1" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-medium">Discovery</span>
+</a>
+<a class="flex items-center space-x-4 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-medium">Watchlist</span>
+</a>
+<a class="flex items-center space-x-4 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-8 mt-auto">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant/10">
+<p class="text-xs text-neutral-400 font-label mb-2">PRO PLAN</p>
+<p class="text-sm font-bold mb-3">Unlimited Access</p>
+<button class="w-full py-2 text-xs cinema-gradient text-on-primary font-bold rounded-md uppercase tracking-wider">Upgrade</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 pb-12 px-6 md:px-12">
+<!-- Search Section -->
+<section class="max-w-4xl mx-auto mb-16">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border-none py-6 pl-16 pr-8 rounded-xl text-lg font-body placeholder:text-neutral-600 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-highest transition-all duration-300" placeholder="Search for movies, actors, or directors..." type="text"/>
+</div>
+<div class="mt-4 flex flex-wrap gap-3">
+<span class="text-xs uppercase tracking-widest text-neutral-500 py-2 mr-2 font-label self-center">Trending:</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-primary text-xs font-bold rounded-sm cursor-pointer hover:bg-primary/10 transition-colors">Oppenheimer</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface text-xs font-medium rounded-sm cursor-pointer hover:bg-surface-variant transition-colors">The Bear</span>
+<span class="px-4 py-1.5 bg-surface-container-highest text-on-surface text-xs font-medium rounded-sm cursor-pointer hover:bg-surface-variant transition-colors">Dune: Part Two</span>
+</div>
+</section>
+<!-- Genre Grid -->
+<section class="mb-20">
+<header class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-4xl font-headline font-bold tracking-tighter uppercase">Explore Genres</h2>
+<div class="h-1 w-12 bg-red-600 mt-2"></div>
+</div>
+<a class="text-sm font-label uppercase tracking-widest text-neutral-400 hover:text-primary transition-colors" href="#">View All Categories</a>
+</header>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+<!-- Genre Card: Action -->
+<div class="relative aspect-[16/10] group overflow-hidden rounded-lg cursor-pointer">
+<img alt="Action genre" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-50" data-alt="High-speed cinematic action shot of a sleek sports car drifting through city streets at night with neon lights blur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUEaTH2EXe8HazxKaxkgABWm1gc6cgCG1hWkkAEBUfKc7i5RJwzsqx9EMEELrpMBIOReK68pJEslqm363SlNmNzS7cniuiONcL_27GB2muAu9HN-lElvTLXEV6c9mBxqumaOA55Gb37eSdz6ENtSX4WgmdmlqnsJNbHCrBEUhk6t3nA7Ap7SAJ9ImIMoj9tipIn1hinIwbXaoI6bRMQIPzcZh9XvjJfIgX6xTzMIfWpl77u5c_KUA-pxdCKtskY9TCz-ySUFa7JSVW"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<span class="text-2xl font-headline font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform">Action</span>
+</div>
+</div>
+<!-- Genre Card: Sci-Fi -->
+<div class="relative aspect-[16/10] group overflow-hidden rounded-lg cursor-pointer">
+<img alt="Sci-Fi genre" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-50" data-alt="Vibrant futuristic space nebula with glowing stars and deep blue and violet gases in high detail cinematic style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG0e6xAsUbj2-zJZd6-RlbhpKm5CRaasgmrcN0n9-Z4MD8VfhyiUHQTVDmrurvwIlARe080JtYGRyL0ecIfrIUT4U0gwLnUkjgGC1z2kseBD1lZiexWoalISLfXwHXb3GWFYiuKo-ecgynq30Tv1sb6-igaVi97Ba9JabfuHoCwnBQYJXWX7Q5lpPvbgHaZClb3dn94t1SPKb3UrFiGLsW4NtvNdqwNw3T7qAAQq8rA32YwLogctbPpoXewi3gM4qrnIp6P-fV0-Ry"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<span class="text-2xl font-headline font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform">Sci-Fi</span>
+</div>
+</div>
+<!-- Genre Card: Comedy -->
+<div class="relative aspect-[16/10] group overflow-hidden rounded-lg cursor-pointer">
+<img alt="Comedy genre" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-50" data-alt="Brightly lit interior of a classic colorful theater with warm spotlighting and festive atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnNxnnMM58ck96yjQ1zuEpMF93ePU2sKtGO1YyOwoe3bHtEugKLVSHHywF4VTUR5Saz_IMcPXUxSKPIiCGrxJNsf7xwo2T_iDDjTOl7N1JXZJhz87AOZf9OYJOuIaT4zLHaaG2_TWj5uT-b6Bs6zvxA6aW3UzDeLfF5LFYPPBhXuZdGU3-71KxkH4o6AtfOakXfzj1LXDI2UFAoH-aGZxlOWZzlhLxDtuT9yIFssIpZJnTj48cT3q5FaK3b0EAluSGYz0iZmccZrlV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<span class="text-2xl font-headline font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform">Comedy</span>
+</div>
+</div>
+<!-- Genre Card: Horror -->
+<div class="relative aspect-[16/10] group overflow-hidden rounded-lg cursor-pointer">
+<img alt="Horror genre" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 brightness-50" data-alt="Dramatic low key lighting showing a mysterious dark foggy forest with silhouetted trees in a haunting cinematic mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Xp1EG3LPN-CYQo0xD-o-F7WMDrwGcholN2-Kd18pyL4ZdnYnLon6Uz5crSqq6bPF9HFgxWxjaPCDyZjBLNGigEiSC6BZRtNQ2L61_yKpijzuEIEJHTGxwO4EydvbE90vdD6Lqhyn_BBFScAOaM773gaisF-a8ZOrDu5rXf-gvtoEO1Aw9gboodEhxmGxQvqjY8PCcpdS3K8WkktFqJDYm8R9cseyIlhfPFmGII6hSGNnW1So4J6Scvfug_gS8OIO1hc4PqoqFS2T"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+<span class="text-2xl font-headline font-bold uppercase tracking-tight group-hover:translate-x-2 transition-transform">Horror</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Curated Collections -->
+<section class="mb-20">
+<header class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-4xl font-headline font-bold tracking-tighter uppercase">Curated Collections</h2>
+<div class="h-1 w-12 bg-red-600 mt-2"></div>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Collection Item: Indie Gems -->
+<div class="relative h-[300px] overflow-hidden rounded-lg group cursor-pointer bg-surface-container flex flex-col h-full">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Indie Gems" class="w-full h-full object-cover opacity-60 transition-transform duration-1000 group-hover:scale-105" data-alt="Cinematic wide shot of an old projector in a dusty theater with a single beam of light cutting through the darkness" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu_9GAeaRrXcdvF_ZwN1uyhVSugl4a0Q7nm_tOTB8KJaNwc-Gnh3JGQexVz5LClCBCvoi0BYc1-_82q80YGyXVH_oZqLFV_yYt_2kZF-DQ6a64sEs_vn8QOzn2wlfQOljxcOIWEoYofzWX-AJNMrn7iHmCR-h4GDVIMgeBZaOFe3XDeYNTcq5nJT6qTumNwu8yUto6n2KIbEKw4erlBpiztxmKys6wTzvzWgKOatU07lkBCAS2Q7KjZQiKM8Qt5_ILrVURTowW2nhz"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/60 to-transparent p-10 flex flex-col justify-center">
+<span class="text-primary font-label text-xs uppercase tracking-[0.3em] mb-2">Editors Choice</span>
+<h3 class="text-5xl font-headline font-extrabold uppercase tracking-tighter mb-4 max-w-xs leading-none">Indie Gems</h3>
+<p class="text-neutral-400 font-body max-w-sm text-sm line-clamp-2">The most compelling stories from independent creators worldwide, handpicked for true cinephiles.</p>
+<div class="mt-6">
+<span class="text-xs font-bold border-b-2 border-primary pb-1 group-hover:text-primary transition-colors">EXPLORE COLLECTION</span>
+</div>
+</div>
+</div>
+<!-- Collection Item: Oscar Winners -->
+<div class="relative h-[300px] overflow-hidden rounded-lg group cursor-pointer bg-surface-container flex flex-col h-full">
+<div class="absolute inset-0 w-full h-full">
+<img alt="Oscar Winners" class="w-full h-full object-cover opacity-60 transition-transform duration-1000 group-hover:scale-105" data-alt="Close up of a classic film reel on a table with warm dramatic vintage lighting and cinematic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDasKBcq9B-8Yr_yElkawOOCag1LwpxfY8yhOObif3sTVEOVjuTTZRBQptZCffNtN5M3NEFU7H17uYnqFwye2zX-sc6hhzb42bt4KM569hsyCj26L01HP17HKt10ibCleBq9bxXdlEzsqFwfy03_MYY9fRObERgDX944nzoQGFxJAOceKp4zi9Kk8Fasl_EMCLNwsPYMrFT9dElUfwpk6wJux5eKDJuxRz8TmxGNrIRoQY-IdO2SMpJaw11nzwhAuvUIaP0ynG_zPVJ"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-r from-neutral-950 via-neutral-950/60 to-transparent p-10 flex flex-col justify-center">
+<span class="text-primary font-label text-xs uppercase tracking-[0.3em] mb-2">Award Season</span>
+<h3 class="text-5xl font-headline font-extrabold uppercase tracking-tighter mb-4 max-w-xs leading-none">Oscar Winners</h3>
+<p class="text-neutral-400 font-body max-w-sm text-sm line-clamp-2">Relive the greatest cinematic achievements in history. From Best Picture to technical masterpieces.</p>
+<div class="mt-6">
+<span class="text-xs font-bold border-b-2 border-primary pb-1 group-hover:text-primary transition-colors">EXPLORE COLLECTION</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- New on Radar Grid (Asymmetric Layout) -->
+<section class="mb-12">
+<header class="mb-12">
+<h2 class="text-4xl font-headline font-bold tracking-tighter uppercase">New on Radar</h2>
+<div class="h-1 w-12 bg-red-600 mt-2"></div>
+</header>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+<!-- Movie Poster Card -->
+<div class="group">
+<div class="relative aspect-[2/3] overflow-hidden rounded-md mb-3 shadow-lg">
+<img alt="Movie Poster 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Atmospheric movie poster showing a dark silhouettes against a glowing orange horizon with minimalist design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbm1G8Tzqb9dGRaYXUAMFAHW3uDcOAIZc1Rro_YE6NL3dgEgfwDXapYLXlLzwCfo0g2AFM4ww07rFOYeQHzjBgVsFY_bb0HCg0qXGh2HWcn3QyORFJvbLIRmyDckYPmHCeEns-A1xzBgsU5iI7g_kbnnzlapsEEcis97wt2WLKu5grjULIHOhpJX4MS2u6AykxZmAkNtyVn3rYrjPd6TVYphDJWS7EohxB7KuPKURwm9T7s7Z36TAgRjqLmIxBHz-PYJjOdALDnbxP"/>
+<div class="absolute bottom-0 left-0 w-full p-4 scrim-bottom translate-y-4 group-hover:translate-y-0 transition-transform">
+<div class="flex items-center space-x-1 text-[10px] font-label text-primary font-bold">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.9</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-on-surface truncate">The Last Frontier</h4>
+<p class="text-neutral-500 text-[10px] uppercase font-label tracking-widest mt-1">Thriller • 2024</p>
+</div>
+<div class="group pt-8">
+<div class="relative aspect-[2/3] overflow-hidden rounded-md mb-3 shadow-lg">
+<img alt="Movie Poster 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Dramatic poster of a futuristic city with neon lights and flying vehicles under a rainy night sky" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYIf0RPfXIwEQ64bphOEuDhQSzWIgudURTPazZ1jFCVCdsQvnuo_GIJ0cWSHfXreSTIE2JxtvD8up4MYog4X-jAhIvkwzZa_IGfk6dxgsLc2ZCGDxEyI_7WOpDC15j83KxdwSh3DXK6H_mAGodo7mF2pJtuXl34cwKseTkKrliH_1IBD8HXYCs7b5JpWiVvkzffAgB1d1PUlAhMzSnJQCxP35TitBUyoywnhPU8GMb2IKTLVdrs8fRBGoItGMIGp3BRD216FU8xG9I"/>
+<div class="absolute bottom-0 left-0 w-full p-4 scrim-bottom translate-y-4 group-hover:translate-y-0 transition-transform">
+<div class="flex items-center space-x-1 text-[10px] font-label text-primary font-bold">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>9.2</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-on-surface truncate">Neon Pulse</h4>
+<p class="text-neutral-500 text-[10px] uppercase font-label tracking-widest mt-1">Sci-Fi • 2023</p>
+</div>
+<div class="group">
+<div class="relative aspect-[2/3] overflow-hidden rounded-md mb-3 shadow-lg">
+<img alt="Movie Poster 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vintage black and white movie poster of a man in a hat standing under a single street lamp in a dark alley" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrBDJrCDQk969Iod3Xv7Z8Df9fQCzyp4ri04A4GZi6OF6ubQL-y8BxeA01hKtWVhzmceRuvIBaSmcs51usKspHix1guGIZc5DZ5e6Ku_t9xE94aaGGMDaFWp9QJv0OEmjxWKv5pb3HEdJBqwGlnPz_2Uco9brVTNR9qW3WQYMF-ST7Bzh4ZwcyCh7ZYbhNrt0ftOn4ZqwEZafQMyjvlk1oIuZIqqTlh_2ijLd5ffrJjDWRPKBdwyBQDoI3Cgc5qfTw55dS9MDxrQ0N"/>
+<div class="absolute bottom-0 left-0 w-full p-4 scrim-bottom translate-y-4 group-hover:translate-y-0 transition-transform">
+<div class="flex items-center space-x-1 text-[10px] font-label text-primary font-bold">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.5</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-on-surface truncate">Shadow Play</h4>
+<p class="text-neutral-500 text-[10px] uppercase font-label tracking-widest mt-1">Noir • 2024</p>
+</div>
+<div class="group pt-12">
+<div class="relative aspect-[2/3] overflow-hidden rounded-md mb-3 shadow-lg">
+<img alt="Movie Poster 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Vibrant animation style poster of a young girl standing on a floating island above a sea of clouds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpzwlnyWgioolCUBCh1_F6Ru8B0B20h52K9X4qePP6IEumV_1hLJ9dX5i1TlU0tqWz46ApZY5SjYz-0uLDb-fvoE5bi7jOHz5-B2OIN_rmqjpDi5yuuUUE2bSUj_Ir4nYWIhiT6Q69Tsa_yi0iz8iKWJsuYWE18i0_67EZDZ8CYkplw0s13Nu2nAqI8b868ArLUuf35_NJtC4LWfzLtwoD6ZvNounlFuTCDDsqd4wUN8fuCYkShwe030MCxa75JhzFlvuQO5W4SHJ9"/>
+<div class="absolute bottom-0 left-0 w-full p-4 scrim-bottom translate-y-4 group-hover:translate-y-0 transition-transform">
+<div class="flex items-center space-x-1 text-[10px] font-label text-primary font-bold">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.7</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-on-surface truncate">Skyward Dreams</h4>
+<p class="text-neutral-500 text-[10px] uppercase font-label tracking-widest mt-1">Animation • 2024</p>
+</div>
+<div class="group">
+<div class="relative aspect-[2/3] overflow-hidden rounded-md mb-3 shadow-lg">
+<img alt="Movie Poster 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Epic historical drama poster with a golden crown resting on a bloody velvet cushion in high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_OaPlc56y4DJxdjt1CB3YPZXUM9Jh2MTP07LkTg_kkEmF3eh47qNe2jfNvLVui8i4BFV_bFI0DBsAOOWfP-KMxmU4mUa4f4ePMH0SoIkhSvysAzQTP2EBu2ZMMMRFDQxrVU929SvESN36CCNmuvfgMBGFK4mEOji4E5Z2ozlCSrm9j6Y1j5Cc3x-FBSKH_CiuFZ1UIlH4A6pGcQXIAdm8V-I9FY8E7hkNqevytTJ1V8aIaJDQp6rmVdEVKhL2kqSZ1Wl26w1sHQwY"/>
+<div class="absolute bottom-0 left-0 w-full p-4 scrim-bottom translate-y-4 group-hover:translate-y-0 transition-transform">
+<div class="flex items-center space-x-1 text-[10px] font-label text-primary font-bold">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>9.0</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-on-surface truncate">Crown of Thorns</h4>
+<p class="text-neutral-500 text-[10px] uppercase font-label tracking-widest mt-1">Drama • 2023</p>
+</div>
+<div class="group pt-6">
+<div class="relative aspect-[2/3] overflow-hidden rounded-md mb-3 shadow-lg">
+<img alt="Movie Poster 6" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High quality cinematic landscape of a snowy mountain peak at sunrise with soft pink and blue hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL5RrIMAMtW0y1tnkVkIGDOTVKtFPp0MFbl2jbDSWbKEr-9mesvuTS-Z7zXyVye9413qnPq7qkGCGCGoiPmBrdxqQXyINtZlyldUq8ZRTJ-8cFZZfvoHJfg-bz4F7MzRbtrbxAGf_oCKi2FDxeiYed-R1z2JX8pwKYMrG8wFTj53S6qCojth_47CgB2KfubCLsglqyxb5yQIzHKkLwLjqt8nzVV4exdjkO14uC9Hy8T6zrxdbmHakv-jdwpbVFPW8I9rPTEM9nA5Xs"/>
+<div class="absolute bottom-0 left-0 w-full p-4 scrim-bottom translate-y-4 group-hover:translate-y-0 transition-transform">
+<div class="flex items-center space-x-1 text-[10px] font-label text-primary font-bold">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>8.2</span>
+</div>
+</div>
+</div>
+<h4 class="font-bold text-sm leading-tight text-on-surface truncate">Cold Horizon</h4>
+<p class="text-neutral-500 text-[10px] uppercase font-label tracking-widest mt-1">Documentary • 2024</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full glass-nav z-50 flex justify-around items-center py-4 px-6 border-t border-white/5">
+<a class="flex flex-col items-center text-neutral-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] mt-1 font-label">Home</span>
+</a>
+<a class="flex flex-col items-center text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="text-[10px] mt-1 font-label">Explore</span>
+</a>
+<a class="flex flex-col items-center text-neutral-400" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="text-[10px] mt-1 font-label">My List</span>
+</a>
+<a class="flex flex-col items-center text-neutral-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] mt-1 font-label">Profile</span>
+</a>
+</footer>
+</body></html>

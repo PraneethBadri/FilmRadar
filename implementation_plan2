@@ -1,0 +1,32 @@
+# Add User Verification and Page Logic
+
+We will implement an authentication flow to allow users to log in, and we will update the application logic so that certain features (like the Watchlist and User Profile) respond dynamically to the user's logged-in state.
+
+## Proposed Changes
+
+### 1. Authentication Layer Integration (NextAuth)
+- **Install `next-auth`**: We will use NextAuth.js, the standard authentication library for Next.js applications.
+- **Mock Credentials Provider**: Since we don't have a backend database yet, I will set up a "Credentials" provider with a hardcoded mock user (e.g., `email: user@filmradar.com`, `password: password123`). You can use this to successfully log in and see the "logged-in" state.
+- **[NEW] `src/app/api/auth/[...nextauth]/route.ts`**: The API route that handles login/logout verification processes behind the scenes.
+
+### 2. UI Components & Logic updates
+- **[NEW] `/login` Page or Modal**: I will design a new login form that matches the premium, dark aesthetic of FilmRadar.
+- **[MODIFY] `src/components/TopNav.tsx`**: Update this component to read the auth state. 
+    - If logged out: Show a "Sign In" button instead of the user avatar.
+    - If logged in: Show the user's avatar and perhaps a dropdown to "Sign Out".
+- **[MODIFY] `src/app/layout.tsx`**: Add an `AuthContext` provider so the entire application knows who is logged in.
+
+### 3. Route Protection & Page Logic
+- **[MODIFY] `src/app/watchlist/page.tsx`**: Add logic to check if a user is verified. If they are not logged in, they will be redirected to the login page when trying to access their watchlist.
+- **[MODIFY] `src/components/MovieCard.tsx`**: Add logic so the "+ Watchlist" interactions either actually save the movie (using mock state) or prompt the user to log in if they are unverified.
+
+## Open Questions
+> [!IMPORTANT]
+> Please review and answer these before we proceed:
+> 1. **Login Experience**: Would you prefer a dedicated full-page secure login screen (`/login`), or a sleek popup modal that appears when they click "Sign In" on the homepage?
+> 2. **Authentication Type**: Is setting up a mock user (`user@filmradar.com` / `password`) perfect for now to build the logic out, or did you want to connect to a real database (like Firebase, Clerk, or Supabase)?
+> 3. **Specific Logic**: You mentioned "add some logic to my page". Aside from login verification and route protection, did you have anything specific in mind (e.g. clicking a movie actually adds it to the watchlist visibly)?
+
+## Verification Plan
+1. **Automated**: Run `npm run dev` to ensure no build errors are caused by `next-auth`.
+2. **Manual Test**: Click "Sign In", enter the mock credentials, observe the UI update to show the avatar, then click "Sign Out" and verify the session clears. Try to force-navigate to `/watchlist` while logged out to ensure it redirects correctly.

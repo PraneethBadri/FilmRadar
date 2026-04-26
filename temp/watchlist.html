@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#004c6b",
+                    "on-tertiary": "#00344b",
+                    "on-secondary": "#68000e",
+                    "error": "#ffb4ab",
+                    "surface-container": "#201f1f",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-fixed": "#410005",
+                    "on-secondary-fixed-variant": "#8b181f",
+                    "background": "#131313",
+                    "inverse-primary": "#bf0022",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1c1b1b",
+                    "on-surface-variant": "#e7bcba",
+                    "primary-fixed": "#ffdad7",
+                    "outline": "#ae8885",
+                    "secondary-fixed-dim": "#ffb3af",
+                    "tertiary": "#80cfff",
+                    "surface": "#131313",
+                    "surface-tint": "#ffb3af",
+                    "on-primary": "#68000e",
+                    "primary-container": "#d90429",
+                    "surface-bright": "#3a3939",
+                    "surface-variant": "#353534",
+                    "secondary-container": "#8e1a21",
+                    "secondary": "#ffb3af",
+                    "tertiary-container": "#0074a0",
+                    "on-background": "#e5e2e1",
+                    "primary": "#ffb3af",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-fixed-dim": "#80cfff",
+                    "on-tertiary-fixed": "#001e2d",
+                    "primary-fixed-dim": "#ffb3af",
+                    "tertiary-fixed": "#c5e7ff",
+                    "on-primary-fixed-variant": "#930018",
+                    "on-secondary-container": "#ff9e9a",
+                    "on-surface": "#e5e2e1",
+                    "surface-dim": "#131313",
+                    "secondary-fixed": "#ffdad7",
+                    "on-primary-fixed": "#410005",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-error": "#690005",
+                    "surface-container-highest": "#353534",
+                    "outline-variant": "#5d3f3d",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-container": "#e0f1ff",
+                    "on-primary-container": "#ffeae8",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cinema-gradient {
+            background: linear-gradient(135deg, #ffb3af 0%, #d90429 100%);
+        }
+        .scrim-bottom {
+            background: linear-gradient(to top, #0e0e0e 0%, rgba(14, 14, 14, 0.8) 40%, transparent 100%);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/30 antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-950/70 backdrop-blur-xl flex justify-between items-center px-8 py-4 w-full">
+<div class="text-2xl font-bold tracking-tighter text-red-600 uppercase font-['Space_Grotesk']">FilmRadar</div>
+<div class="hidden md:flex items-center space-x-8 font-['Space_Grotesk'] tracking-tight">
+<a class="text-neutral-400 font-medium hover:text-neutral-100 transition-colors" href="#">Movies</a>
+<a class="text-neutral-400 font-medium hover:text-neutral-100 transition-colors" href="#">TV Shows</a>
+<a class="text-red-500 font-bold border-b-2 border-red-500 pb-1" href="#">My List</a>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm">search</span>
+<input class="bg-surface-container-low border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary focus:bg-surface-container-highest transition-all duration-300 w-64" placeholder="Search..." type="text"/>
+</div>
+<button class="hover:bg-neutral-800/50 transition-all duration-300 p-2 rounded-full flex items-center">
+<span class="material-symbols-outlined text-neutral-400" data-icon="notifications">notifications</span>
+</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant/20 object-cover" data-alt="Portrait of a sophisticated person in cinematic lighting with deep shadows and soft highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-tkijcJoEIT4bkElz8hxcgw6edVcB06FE6nu6fiJzI3anxy3vFdnXL1E9xupx3mnk1wnNnuwG77CMdIgzm1TEBJrgvA1z4NJLP1jcD57o7FD5cixV_m6tuyToqc5BDAbMFHmhmekJ3HLfShm0ghg1DSUWvLs3s2QOG2I5J_OS31xXf7ThsEme204xAbTY6QETrghN3JJMhy9R9B5aTjP_1_0f2ZEWR4ONMh80RlZimtnOzWb-kRC_UYSsXmAtqnZNQMQaxbX5EpdR"/>
+</div>
+</nav>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-neutral-950 pt-24 pb-8 z-40 font-['Manrope'] antialiased">
+<div class="px-6 mb-8">
+<h2 class="text-xs uppercase tracking-[0.2em] text-neutral-500 font-bold mb-4">Library</h2>
+<div class="space-y-1">
+<a class="flex items-center space-x-3 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="home">home</span>
+<span class="text-sm font-medium">Home</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="explore">explore</span>
+<span class="text-sm font-medium">Discovery</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 bg-red-600/10 text-red-500 border-r-4 border-red-600 translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="text-sm font-bold">Watchlist</span>
+</a>
+</div>
+</div>
+<div class="mt-auto px-6">
+<a class="flex items-center space-x-3 px-4 py-3 text-neutral-500 hover:text-neutral-200 hover:bg-neutral-900 transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-28 pb-20 px-6 md:px-12">
+<!-- Header Section -->
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="font-headline text-5xl md:text-7xl font-bold tracking-tighter mb-4">Watchlist</h1>
+<p class="text-neutral-400 font-body max-w-lg text-lg leading-relaxed">
+                    Your curated cinematic journey. 12 films saved to your queue for the ultimate theater experience.
+                </p>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center space-x-2 px-6 py-3 bg-surface-container-high hover:bg-surface-container-highest transition-colors rounded-md text-on-surface font-label text-sm uppercase tracking-widest font-bold">
+<span class="material-symbols-outlined text-sm">edit</span>
+<span>Edit Queue</span>
+</button>
+</div>
+</header>
+<!-- Watchlist Grid -->
+<section class="mb-24">
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 gap-x-6 gap-y-12">
+<!-- Poster Card 1 -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[2/3] overflow-hidden rounded-md bg-surface-container-low transition-transform duration-500 group-hover:scale-[1.02] relative">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="Dramatic futuristic movie poster showing a lone figure walking towards a giant orange portal in a dark sci-fi landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3S4eitkikC49Cxew6SXgb_AJMIv9zPhaLW9sJFk85iP-nX2FKvoAM0s3fkR4fXz_WT467FOCxoAThwX5x6SwUUkcj7l5V3UgMVeoz_0jSgfgIjF6y5YudhmaLplexPILCtOwGmy99NxRfEUhbOc7LcHXYjBs3FvS8QXREBhDBxuk4wNZwIthxXYwRVhEMf9AYxZ4rhIqqe1AXJBo1Fp01luXUBU9uD8GtRNYu8GcQu_nd8sQQcVe8pqzZ5f2OPhBYcMr1Om1rjYlw"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-6">
+<span class="font-label text-[10px] text-primary uppercase tracking-[0.2em] font-black mb-1">Sci-Fi • 2024</span>
+<h3 class="font-headline text-lg font-bold leading-tight group-hover:text-primary transition-colors">Neo-Genesis</h3>
+</div>
+</div>
+</div>
+<!-- Poster Card 2 -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[2/3] overflow-hidden rounded-md bg-surface-container-low transition-transform duration-500 group-hover:scale-[1.02] relative">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="Noir style cinematic poster with deep shadows, neon blue highlights, and a rainy city street at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHRFGzTu6uhi1_vwFzTH0yL7iO8wHkO7sVtiumW41coOaadLWx9IZQrYFuB_68TjXU4N24kcmmzC4kJ9PyB9ZbaMDXCgx7oIaysH8fuiW9su2WziqijkKWRUJiak_Bn8Jg2OzeINCSJN50k_O-ObJ56_f-zdZEzX2osjEnZOmEs3pyEXAPTSuJdt_Pgi19Xj2cCurXhc2Agh4V5fAyqv9Fs3J-Qpi8zW6U_EzTloGE0bYSl8hXngUk_jd7013RZYqMdrwTudtExtA0"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-6">
+<span class="font-label text-[10px] text-primary uppercase tracking-[0.2em] font-black mb-1">Noir • 2023</span>
+<h3 class="font-headline text-lg font-bold leading-tight group-hover:text-primary transition-colors">Cobalt Night</h3>
+</div>
+</div>
+</div>
+<!-- Poster Card 3 -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[2/3] overflow-hidden rounded-md bg-surface-container-low transition-transform duration-500 group-hover:scale-[1.02] relative">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="Abstract cinematic art with sweeping warm desert dunes under a pale sky with high-contrast shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc-FVS-xRrFakQP6n5jw8X_GELm2BnrHdoPdVZDdxbMCy_X4JQX5jophH1pXz8tCwSBR30GJ9jTl3ymsUdNEtXzL9w2fBHlgV8L1wFQN2MIlHqeMLGiLBn8DBAP2lJ2GkLMWYphpRjxPhvv0lwbINk4kdo0HDHT16vK9h0hhDNIJXSVg1r6IoVWWgZg_P0R4Uu-wUloMyPkGaAsYqL-EQkRjuUfvXN7JoCzO1GCVit4r8D2A0LZjRrZvlBx3d8F5TxYNvQfW98Muu1"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-6">
+<span class="font-label text-[10px] text-primary uppercase tracking-[0.2em] font-black mb-1">Drama • 2024</span>
+<h3 class="font-headline text-lg font-bold leading-tight group-hover:text-primary transition-colors">Silent Dunes</h3>
+</div>
+</div>
+</div>
+<!-- Poster Card 4 -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[2/3] overflow-hidden rounded-md bg-surface-container-low transition-transform duration-500 group-hover:scale-[1.02] relative">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="Epic mountain range at night with a brilliant star-filled sky and a single glowing tent in the foreground" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCENrJhyXX9WV8Jgirpi8DNfDmUaX6CWahE9-2pCJFZcBIQeQafctcJPdDnT0Zy-XfC5zcdj1h20Yo-QK6fF3_I6XdbPVBKGcJaldj62Tv9lwL2qU0mVlXHwOh748MlS9-Ny0K4aPUuIglp3Oy8tkuUiayLmi5wVctMMhIyAm2I7fqsrRMknkTsrwbKXPsNO6ZLW4Q9NY1f_Q6wFV6S3FtUSioxN-LARZ2G-Mctuc7BKG4Dlb5WniOsQUzVuZaxPDQLGgU0kDusBa9N"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-6">
+<span class="font-label text-[10px] text-primary uppercase tracking-[0.2em] font-black mb-1">Adventure • 2023</span>
+<h3 class="font-headline text-lg font-bold leading-tight group-hover:text-primary transition-colors">The Last Peak</h3>
+</div>
+</div>
+</div>
+<!-- Poster Card 5 -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[2/3] overflow-hidden rounded-md bg-surface-container-low transition-transform duration-500 group-hover:scale-[1.02] relative">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="High angle shot of a vintage airplane flying through golden sunset clouds with dramatic light rays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjvMBmGIaPE8sYX3ktpmSnKsw1Evm1kwW521iKxIbKEP9RQHPGBxTqYnQWn6fs7x6QZV8B3PrJ1h1HtE8KiMnp7-TJWkHJtFcbEOscj4AXrsamro6Olv3eEoBfE5irs9KSeObOVPbkabTn9uOKgMz9jy9IqO3ktBWMZvVmoRkCUsDdbv4mc8JOTM3YJHRNSCJekwBU536LcDSLif7fkuWGV-RLE2QOjwvXsGq8WhGwh6czLH447WTY5BhRJTvjg0wmKmDujcEHlzSa"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-6">
+<span class="font-label text-[10px] text-primary uppercase tracking-[0.2em] font-black mb-1">Action • 2024</span>
+<h3 class="font-headline text-lg font-bold leading-tight group-hover:text-primary transition-colors">Altitude Zero</h3>
+</div>
+</div>
+</div>
+<!-- Poster Card 6 -->
+<div class="relative group cursor-pointer">
+<div class="aspect-[2/3] overflow-hidden rounded-md bg-surface-container-low transition-transform duration-500 group-hover:scale-[1.02] relative">
+<img alt="Movie Poster" class="w-full h-full object-cover" data-alt="Close-up of a high-tech robotic eye with intricate details and a soft orange internal glow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsJoo_uDNXX3FnO4tLJwVGvUGi_bz60klRy_ekjR0Z2f1NzrNnAcsTSepWFbcVVizOSwmWb-9lRJYb9zRvdmqYd7JMNWdBbPXALUTDC9xFBhxScj276_gzOmISxQDjuQ6y3wnH_ye6H9N1gFUn_mL_LlGizUC_VA02YN8UU3EfEKHthaSoYF8WcIr1_W9ofZmqNxdOH1mbr2NpjZRYeo6HDeqmb4iFoXD-GyIHuSz7k6bZlU7dhg5K-nar9HBT3r8gbIvO2jMY-dJn"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-6">
+<span class="font-label text-[10px] text-primary uppercase tracking-[0.2em] font-black mb-1">Thriller • 2024</span>
+<h3 class="font-headline text-lg font-bold leading-tight group-hover:text-primary transition-colors">Neural Breach</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended Section -->
+<section class="bg-surface-container-low rounded-xl p-8 md:p-12 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center space-x-3 mb-8">
+<span class="w-8 h-[2px] bg-primary"></span>
+<h2 class="font-headline text-2xl font-bold tracking-tight">Recommended for your Watchlist</h2>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Recommendation Card 1 -->
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-24 h-36 flex-shrink-0 rounded bg-surface-container overflow-hidden">
+<img alt="Recommended Movie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Dense urban city streets with yellow taxis and heavy steam rising from manhole covers in rain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZTARqNFP7OAYN2i6x8hYB1u-_64s2gvajciwSMQGxqWcGXA9KbDxJULA-QbGL6FbmR0UOlnI6UAijHQ82BNczhVuMe4bqV3jeuln6AXOHJ-daKDhOB6zKUE8gYkD5wLIJ7nCtLOmLnw7Vc7QFE07xO7vDKopqldgs1VbSBnbSJyrXxCJp62W6T311p78LKowSjC6kpycFCloImMTDmVUZfFcuKl2mnBNbzGrhUh_x-PygrAxDcgymfYhXCsxt1hoVFxwsCuFPy1v4"/>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-headline text-md font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Gridlock</h4>
+<p class="font-body text-xs text-neutral-500 mb-2 line-clamp-2">A high-stakes thriller set in the heart of a metropolis where time is the only enemy.</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-[10px] font-bold text-neutral-400">8.9 RATING</span>
+</div>
+</div>
+</div>
+<!-- Recommendation Card 2 -->
+<div class="flex gap-4 group cursor-pointer">
+<div class="w-24 h-36 flex-shrink-0 rounded bg-surface-container overflow-hidden">
+<img alt="Recommended Movie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Enchanted forest with bioluminescent plants glowing in soft blue and purple tones at night" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9woMnZigt27Zq0mbIjnZ0IgSvgZAF9RD0zoE1bBsTT54U-JCFmxeznZfP0nCXem3CrVsQZiZ2-VYZKN-tiADRA1uw9-i6ZsL87ev31T08RKSn3y9B0vGBUDXpztqA0UMcnACZXe9aS3cRBAV-ZFBvvokvmusrKT-FQiXSjS5houpPfNbfqNQBZO9AU2WJ4qEsPpI7YzIpMpRDq3C6orY1_bY0CEjr4hp21pl6apxZqRMKk1Dn7ww_NAuwZzorPTRksVF1NlOA4Ben"/>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-headline text-md font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">The Glow</h4>
+<p class="font-body text-xs text-neutral-500 mb-2 line-clamp-2">Fantasy epic following the last guardian of a hidden, luminescent woodland realm.</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-[10px] font-bold text-neutral-400">9.2 RATING</span>
+</div>
+</div>
+</div>
+<!-- Recommendation Card 3 -->
+<div class="flex gap-4 group cursor-pointer lg:hidden xl:flex">
+<div class="w-24 h-36 flex-shrink-0 rounded bg-surface-container overflow-hidden">
+<img alt="Recommended Movie" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Spooky silhouette of an old Victorian house on a hill against a large full moon and dark trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC70qkxtGjnnRdt4fj_zhKq5yfhomjHemhUENOL3bA7fB0hXIqnG7sremenbUMTFb53C13EcjfKUTLuHVJo1wBUe_wynyooyPuzjutQUPzWLeaWHMJ5ar-03rcCycZlct-kJH7TG37luxZ85y0lrl2oOz-wqxz62Rs_nNSFjJkvc5mpiWtAbLw-6_neFDsBtrxh_zzN0gFb2ThMfN4ElKdH8fb068VBM4onDDF_hOTM2rLhNkACGRTd04yWQIgblfNv1KPBoVVpDnh2"/>
+</div>
+<div class="flex flex-col justify-center">
+<h4 class="font-headline text-md font-bold text-on-surface mb-1 group-hover:text-primary transition-colors">Shadow Manor</h4>
+<p class="font-body text-xs text-neutral-500 mb-2 line-clamp-2">A psychological horror that blurs the lines between reality and ancestral nightmares.</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label text-[10px] font-bold text-neutral-400">8.5 RATING</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Subtle background accent -->
+<div class="absolute -bottom-20 -right-20 w-80 h-80 bg-primary/5 blur-[100px] rounded-full"></div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-neutral-950/80 backdrop-blur-xl flex justify-around items-center px-4 py-3">
+<a class="flex flex-col items-center space-y-1 text-neutral-500" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="home">home</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-neutral-500" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="explore">explore</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Discover</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-primary" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="bookmark" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Watchlist</span>
+</a>
+<a class="flex flex-col items-center space-y-1 text-neutral-500" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Settings</span>
+</a>
+</nav>
+<!-- Floating Action Button (FAB) - Suppression Logic Applied: Not on details or settings, but helpful for adding movies on watchlist/home -->
+<div class="fixed right-8 bottom-24 lg:bottom-12 z-50">
+<button class="w-14 h-14 cinema-gradient text-on-primary rounded-full shadow-[0_10px_30px_-5px_rgba(217,4,41,0.4)] flex items-center justify-center group active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</div>
+</body></html>
